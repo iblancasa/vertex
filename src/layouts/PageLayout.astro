@@ -1,0 +1,54 @@
+---
+/** Plantilla para páginas sencillas: migas, encabezado y contenido libre. */
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  eyebrow?: string;
+  lead?: string;
+  crumb: string;
+  noindex?: boolean;
+  hideCta?: boolean;
+}
+const { title, description, heading, eyebrow, lead, crumb, noindex, hideCta } = Astro.props;
+const breadcrumbs = [
+  { label: 'Inicio', href: '/' },
+  { label: crumb, href: Astro.url.pathname },
+];
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={breadcrumbs} noindex={noindex} hideCta={hideCta}>
+  <header class="page-header">
+    <div class="wrap">
+      <Breadcrumbs items={breadcrumbs} />
+      <div class="page-header__text stack">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h1>{heading}</h1>
+        {lead && <p class="lead">{lead}</p>}
+      </div>
+    </div>
+  </header>
+  <slot />
+</BaseLayout>
+
+<style>
+  .page-header {
+    padding-block: var(--space-sm) var(--space-xl);
+  }
+
+  .page-header__text {
+    margin-block-start: var(--space-lg);
+  }
+
+  .page-header h1 {
+    font-size: var(--text-3xl);
+    max-inline-size: 20ch;
+  }
+
+  .page-header .lead {
+    max-inline-size: 58ch;
+  }
+</style>

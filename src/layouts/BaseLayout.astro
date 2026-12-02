@@ -1,0 +1,141 @@
+---
+/**
+ * Layout de todas las páginas: <head>, cabecera, contenido, cierre "Pedir cita",
+ * pie y barra de contacto móvil.
+ */
+import '@/styles/global.css';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import MobileContactBar from '@/components/layout/MobileContactBar.astro';
+import CtaBand from '@/components/sections/CtaBand.astro';
+import { site, pendingData } from '@/config/site';
+import { indexable, showEditorialNotices, siteEnv } from '@/config/env';
+import { getServices } from '@/lib/content';
+import { clinicSchema, websiteSchema, webPageSchema, breadcrumbSchema, graph, type WebPageInput } from '@/components/seo/schema';
+import type { Crumb } from '@/components/ui/Breadcrumbs.astro';
+
+interface Props {
+  /** <title> completo. Único por página. */
+  title: string;
+  /** Meta description. Única por página. */
+  description: string;
+  breadcrumbs?: Crumb[];
+  /** Datos extra para el JSON-LD de la página. */
+  schema?: Partial<Pick<WebPageInput, 'medical' | 'about' | 'dateModified' | 'lastReviewed'>>;
+  /** Excluir de buscadores (404, páginas legales en borrador). */
+  noindex?: boolean;
+  /** Ocultar el bloque final de pedir cita. */
+  hideCta?: boolean;
+  ctaHeading?: string;
+  ctaText?: string;
+}
+
+const { title, description, breadcrumbs = [], schema = {}, noindex = false, hideCta = false, ctaHeading, ctaText } = Astro.props;
+
+if (siteEnv === 'production' && pendingData.length > 0) {
+  throw new Error(`No se puede compilar para producción. Faltan datos en src/config/site.ts:\n - ${pendingData.join('\n - ')}`);
+}
+
+const path = Astro.url.pathname;
+const canonical = new URL(path, site.url).href;
+const ogImage = new URL('/og-vertex.png', site.url).href;
+const robots = indexable && !noindex ? 'index, follow, max-image-preview:large' : 'noindex, nofollow';
+
+const jsonLd = graph([
+  clinicSchema(await getServices()),
+  websiteSchema(),
+  webPageSchema({ path, title, description, breadcrumbs, ...schema }),
+  breadcrumbSchema(path, breadcrumbs),
+]);
+---
+
+<!doctype html>
+<html lang={site.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content="#f8f6f0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="preload" href="/fonts/work-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.alternateName} />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Vértex, fisioterapia en Granada" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+
+    <!-- Precarga de la siguiente página al mostrar intención de navegar. Sin soporte, se ignora. -->
+    <script type="speculationrules" is:inline>
+      { "prerender": [{ "where": { "href_matches": "/*" }, "eagerness": "moderate" }] }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    {
+      showEditorialNotices && (
+        <aside class="preview-banner" aria-label="Aviso de revisión">
+          Versión de revisión. No indexable. Incluye borradores sanitarios y datos pendientes de confirmar.
+        </aside>
+      )
+    }
+    <Header />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    {!hideCta && <CtaBand heading={ctaHeading} text={ctaText} />}
+    <Footer />
+    <MobileContactBar />
+  </body>
+</html>
+
+<style is:global>
+  @layer components {
+    .skip-link {
+      position: absolute;
+      inset-block-start: 0.5rem;
+      inset-inline-start: 0.5rem;
+      z-index: 20;
+      padding: 0.75rem 1rem;
+      background: var(--brand-ink);
+      color: var(--brand-paper);
+      border-radius: var(--radius-sm);
+      translate: 0 -200%;
+
+      &:focus-visible {
+        translate: 0 0;
+        outline-color: var(--brand-orange);
+      }
+    }
+
+    main:focus {
+      outline: none;
+    }
+
+    .preview-banner {
+      padding: 0.4rem var(--page-gutter);
+      background: #fff3b0;
+      color: #3a342f;
+      font-size: var(--text-xs);
+      text-align: center;
+    }
+  }
+</style>

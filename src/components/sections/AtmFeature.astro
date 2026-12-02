@@ -1,0 +1,108 @@
+---
+/** Sección diferencial de la home: especialización en ATM. */
+import BrandIcon from '@/components/ui/BrandIcon.astro';
+import { hasPage } from '@/lib/content';
+
+const links = [
+  { href: '/motivos-de-consulta/dolor-mandibular/', label: 'Dolor mandibular' },
+  { href: '/motivos-de-consulta/bruxismo/', label: 'Bruxismo' },
+];
+const available = [];
+for (const link of links) if (await hasPage(link.href)) available.push(link);
+---
+
+<section class="atm section section--accent" aria-labelledby="atm-titulo">
+  <div class="wrap atm__inner">
+    <div class="atm__figure">
+      <BrandIcon name="03-mandibula" size={260} />
+    </div>
+
+    <div class="stack">
+      <p class="eyebrow">Especialización</p>
+      <h2 id="atm-titulo">Fisioterapia de la ATM: cuando la mandíbula duele, cruje o se bloquea</h2>
+      <p class="measure">
+        La articulación temporomandibular (ATM) une la mandíbula con el cráneo, justo delante del oído. La usas cada vez
+        que hablas, masticas o bostezas. Cuando la articulación o los músculos que la mueven dan problemas pueden
+        aparecer dolor al masticar, chasquidos, sensación de bloqueo o dificultad para abrir la boca.
+      </p>
+      <p class="measure">
+        En muchos de estos casos la fisioterapia puede ayudar con educación, ejercicio y terapia manual, a menudo en
+        coordinación con tu dentista.
+      </p>
+
+      <ul class="atm__reasons">
+        <li>Dolor al masticar o al abrir la boca</li>
+        <li>Chasquidos o bloqueos de la mandíbula</li>
+        <li>Tensión mandibular y bruxismo</li>
+        <li>Dolor de cabeza o de cuello asociado</li>
+      </ul>
+
+      <p class="atm__links">
+        <a class="arrow-link" href="/fisioterapia/atm/">Fisioterapia de la ATM en Granada</a>
+        {available.map((link) => <a href={link.href}>{link.label}</a>)}
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .atm {
+    --color-text-muted: var(--brand-ink);
+    --color-rule: color-mix(in srgb, var(--brand-ink) 30%, transparent);
+  }
+
+  .atm__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  /* El icono original sobre un círculo claro, como en las formas de marca */
+  .atm__figure {
+    display: grid;
+    place-items: center;
+    inline-size: min(100%, 22rem);
+    aspect-ratio: 1;
+    justify-self: center;
+    border-radius: 50%;
+    background: var(--brand-paper);
+
+    & :global(img) {
+      inline-size: 62%;
+      block-size: auto;
+    }
+  }
+
+  .atm__reasons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 0 var(--space-lg);
+    max-inline-size: var(--measure);
+    border-block-start: var(--border);
+
+    & li {
+      padding-block: var(--space-xs);
+      border-block-end: var(--border);
+    }
+  }
+
+  .atm__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-xs) var(--space-lg);
+
+    & a {
+      display: inline-flex;
+      padding-block: 0.4em;
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .atm__inner {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: var(--space-2xl);
+    }
+  }
+</style>

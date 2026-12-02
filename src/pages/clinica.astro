@@ -1,0 +1,209 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import Photo from '@/components/ui/Photo.astro';
+import Approach from '@/components/sections/Approach.astro';
+import { site } from '@/config/site';
+import { showEditorialNotices } from '@/config/env';
+import { getServices } from '@/lib/content';
+
+const services = await getServices();
+const physio = services.filter((s) => s.data.area === 'fisioterapia');
+const complementary = services.filter((s) => s.data.area === 'complementario');
+---
+
+<PageLayout
+  title="La clínica: Vértex, fisioterapia en el centro de Granada"
+  description="Vértex es una clínica privada de fisioterapia en la calle Martínez Campos, en el centro de Granada. Cómo trabajamos, qué servicios ofrecemos y cómo es el espacio."
+  heading="Una clínica de fisioterapia en el centro de Granada"
+  eyebrow="La clínica"
+  lead="Vértex es un centro sanitario privado situado en la calle Martínez Campos, en el barrio de Ronda. Trabajamos con atención individualizada y tenemos una línea especializada en la articulación temporomandibular."
+  crumb="La clínica"
+>
+  <section class="section section--tight">
+    <div class="wrap clinic-intro">
+      <Photo id="recepcion" ratio="3 / 2" priority sizes="(min-width: 56rem) 55vw, 100vw" />
+      <div class="stack">
+        <h2>Qué es Vértex</h2>
+        <p>
+          Vértex es una clínica con trayectoria en Granada dedicada a la fisioterapia. Atendemos a pacientes privados:
+          no trabajamos con aseguradoras, lo que nos permite organizar cada tratamiento según lo que el caso necesita.
+        </p>
+        <p>
+          Además de la fisioterapia general, contamos con fisioterapia especializada en
+          <a href="/fisioterapia/atm/">ATM y trastornos temporomandibulares</a>, suelo pélvico y dolor crónico.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <Approach />
+
+  <section class="section">
+    <div class="wrap clinic-services">
+      <div class="stack">
+        <p class="eyebrow">Servicios</p>
+        <h2>Qué ofrecemos</h2>
+        <p class="muted measure">
+          Todos los servicios de fisioterapia parten de una valoración individual. La cardiología es un servicio médico
+          complementario, independiente del área de fisioterapia.
+        </p>
+      </div>
+      <div>
+        <h3 class="eyebrow">Fisioterapia</h3>
+        <ul class="link-rows">
+          {
+            physio.map((s) => (
+              <li>
+                <a href={s.data.url}>
+                  <strong>{s.data.navLabel}</strong>
+                  <span class="muted">{s.data.summary}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        {
+          complementary.length > 0 && (
+            <>
+              <h3 class="eyebrow clinic-services__sub">Servicio complementario</h3>
+              <ul class="link-rows">
+                {complementary.map((s) => (
+                  <li>
+                    <a href={s.data.url}>
+                      <strong>{s.data.navLabel}</strong>
+                      <span class="muted">{s.data.summary}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="espacio-titulo">
+    <div class="wrap stack clinic-space">
+      <p class="eyebrow">Instalaciones</p>
+      <h2 id="espacio-titulo">El espacio</h2>
+      <div class="clinic-space__photos">
+        <Photo id="sala-tratamiento" ratio="4 / 3" sizes="(min-width: 56rem) 30vw, 50vw" />
+        <Photo id="sala-ejercicio" ratio="4 / 3" sizes="(min-width: 56rem) 30vw, 50vw" />
+        <Photo id="detalle" ratio="4 / 3" sizes="(min-width: 56rem) 30vw, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="centro-titulo">
+    <div class="wrap clinic-legal">
+      <div class="stack">
+        <p class="eyebrow">Transparencia</p>
+        <h2 id="centro-titulo">Centro sanitario autorizado</h2>
+        <p class="measure">
+          Vértex es un centro sanitario autorizado por la Junta de Andalucía. El NICA es su número en el registro
+          oficial de centros sanitarios.
+        </p>
+        <dl class="clinic-legal__data">
+          <div>
+            <dt>Centro</dt>
+            <dd>{site.name}</dd>
+          </div>
+          <div>
+            <dt>Dirección</dt>
+            <dd>{site.address.street}, {site.address.postalCode} {site.address.city}</dd>
+          </div>
+          <div>
+            <dt>NICA</dt>
+            <dd>
+              {site.nica ?? (showEditorialNotices ? <span class="editorial-notice">Pendiente: NICA</span> : 'Disponible en la clínica')}
+            </dd>
+          </div>
+        </dl>
+        <p class="muted measure">
+          La información sanitaria de esta web es de carácter general y no sustituye una valoración individual.
+        </p>
+      </div>
+      <Photo id="fachada" ratio="4 / 5" arch sizes="(min-width: 56rem) 34vw, 90vw" />
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .clinic-intro,
+  .clinic-services,
+  .clinic-legal {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .clinic-services {
+    align-items: start;
+  }
+
+  .clinic-services__sub {
+    margin-block-start: var(--space-lg);
+  }
+
+  .clinic-services .eyebrow + .link-rows {
+    margin-block-start: var(--space-xs);
+  }
+
+  .clinic-space__photos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-sm);
+    margin-block-start: var(--space-md);
+  }
+
+  .clinic-legal__data {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    max-inline-size: var(--measure);
+    border-block-start: var(--border-strong);
+
+    & > div {
+      display: grid;
+      grid-template-columns: 8rem 1fr;
+      gap: var(--space-sm);
+      padding-block: var(--space-xs);
+      border-block-end: var(--border);
+    }
+
+    & dt {
+      color: var(--color-text-muted);
+    }
+  }
+
+  /* Tres fotos: en móvil la tercera ocupa la fila completa. */
+  .clinic-space__photos > :global(:last-child) {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 56rem) {
+    .clinic-intro {
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: var(--space-2xl);
+    }
+
+    .clinic-services {
+      grid-template-columns: 0.7fr 1.3fr;
+      gap: var(--space-2xl);
+    }
+
+    .clinic-legal {
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: var(--space-2xl);
+    }
+
+    .clinic-space__photos {
+      grid-template-columns: repeat(3, 1fr);
+
+      & > :global(:last-child) {
+        grid-column: auto;
+      }
+    }
+  }
+</style>

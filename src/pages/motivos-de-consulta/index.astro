@@ -1,0 +1,117 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import BrandIcon from '@/components/ui/BrandIcon.astro';
+import { getReasons, getPagesByUrl } from '@/lib/content';
+
+const reasons = await getReasons();
+const [chronic] = await getPagesByUrl(['/fisioterapia/dolor-cronico/']);
+const [pelvic] = await getPagesByUrl(['/fisioterapia/suelo-pelvico/']);
+---
+
+<PageLayout
+  title="Motivos de consulta de fisioterapia en Granada | Vértex"
+  description="Dolor mandibular, bruxismo, dolor de cuello o lumbar: qué puede estar pasando, qué señales vigilar y cuándo tiene sentido acudir a fisioterapia en Vértex, Granada."
+  heading="Motivos de consulta"
+  eyebrow="Empieza por lo que notas"
+  lead="No hace falta saber qué tratamiento necesitas. Elige la molestia que más se parece a la tuya: te explicamos qué puede estar pasando, qué señales conviene vigilar y cuándo tiene sentido acudir a fisioterapia."
+  crumb="Motivos de consulta"
+>
+  <section class="section section--tight">
+    <div class="wrap">
+      <ul class="reason-rows">
+        {
+          reasons.map((r) => (
+            <li>
+              <a href={r.data.url}>
+                <span class="reason-rows__icon">{r.data.icon && <BrandIcon name={r.data.icon} size={56} />}</span>
+                <span class="reason-rows__title">{r.data.navLabel}</span>
+                <span class="reason-rows__summary muted">{r.data.summary}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      {
+        (chronic || pelvic) && (
+          <div class="reason-more stack">
+            <h2>Otras situaciones</h2>
+            <p class="measure muted">
+              Algunos motivos de consulta se explican dentro de la página de su especialidad.
+            </p>
+            <ul class="link-rows">
+              {chronic && (
+                <li>
+                  <a href={chronic.data.url}>
+                    <strong>Dolor que dura más de tres meses</strong>
+                    <span class="muted">Qué es el dolor persistente y cómo se aborda desde la fisioterapia.</span>
+                  </a>
+                </li>
+              )}
+              {pelvic && (
+                <li>
+                  <a href={pelvic.data.url}>
+                    <strong>Pérdidas de orina, dolor pélvico o recuperación posparto</strong>
+                    <span class="muted">Fisioterapia de suelo pélvico: valoración y tratamiento.</span>
+                  </a>
+                </li>
+              )}
+            </ul>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .reason-rows {
+    border-block-start: var(--border-strong);
+
+    & a {
+      display: grid;
+      grid-template-columns: 3.5rem 1fr;
+      grid-template-areas:
+        'icon title'
+        'icon summary';
+      gap: 0.15em var(--space-md);
+      align-items: center;
+      padding-block: var(--space-md);
+      border-block-end: var(--border);
+      text-decoration: none;
+    }
+  }
+
+  .reason-rows__icon {
+    grid-area: icon;
+
+    & :global(img) {
+      max-block-size: 3.5rem;
+      inline-size: auto;
+    }
+  }
+
+  .reason-rows__title {
+    grid-area: title;
+    font-size: var(--text-xl);
+    font-weight: var(--weight-light);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .reason-rows a:hover .reason-rows__title {
+    text-decoration: underline;
+    text-decoration-color: var(--brand-orange);
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 2px;
+  }
+
+  .reason-rows__summary {
+    grid-area: summary;
+    max-inline-size: 60ch;
+  }
+
+  .reason-more {
+    margin-block-start: var(--space-2xl);
+    max-inline-size: 46rem;
+  }
+</style>

@@ -1,0 +1,127 @@
+/*
+ * Piezas de layout y texto compartidas por todas las páginas.
+ * Lo específico de cada componente vive en su archivo .astro.
+ */
+@layer layout {
+  /* Contenedor centrado con márgenes laterales fluidos */
+  .wrap {
+    inline-size: min(100% - 2 * var(--page-gutter), var(--page-max));
+    margin-inline: auto;
+  }
+
+  /* Sección con el ritmo vertical estándar. Varía con --section-space. */
+  .section {
+    padding-block: var(--section-space, var(--space-2xl));
+  }
+
+  .section--tight {
+    --section-space: var(--space-xl);
+  }
+
+  .section--alt {
+    background: var(--color-bg-alt);
+  }
+
+  .section--accent {
+    background: var(--color-bg-accent);
+  }
+
+  .section--inverse {
+    background: var(--color-bg-inverse);
+    color: var(--color-text-inverse);
+    --color-rule: color-mix(in srgb, var(--brand-paper) 22%, transparent);
+    --color-rule-strong: color-mix(in srgb, var(--brand-paper) 50%, transparent);
+    --color-text-muted: color-mix(in srgb, var(--brand-paper) 80%, var(--brand-ink));
+    --color-focus: var(--brand-orange);
+  }
+
+  /* Apila hijos con separación vertical uniforme */
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-gap, var(--space-md));
+  }
+
+  .stack > * {
+    margin-block: 0;
+  }
+
+  /* Dos columnas que se apilan solas cuando no caben */
+  .split {
+    display: grid;
+    gap: var(--split-gap, var(--space-xl));
+    grid-template-columns: 1fr;
+    align-items: var(--split-align, start);
+  }
+
+  @media (min-width: 56rem) {
+    .split {
+      grid-template-columns: var(--split-columns, 1fr 1fr);
+    }
+  }
+}
+
+@layer utilities {
+  .eyebrow {
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .lead {
+    font-size: var(--text-lg);
+    line-height: 1.45;
+    max-inline-size: var(--measure-narrow);
+  }
+
+  .muted {
+    color: var(--color-text-muted);
+  }
+
+  .measure {
+    max-inline-size: var(--measure);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Enlace con flecha para "seguir leyendo" */
+  .arrow-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5em;
+    font-weight: var(--weight-medium);
+    text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+
+    &::after {
+      content: '→';
+      transition: translate var(--duration-base) var(--ease-out);
+    }
+
+    &:hover::after {
+      translate: 0.25em 0;
+    }
+  }
+
+  /* Aviso editorial visible solo en builds de revisión */
+  .editorial-notice {
+    display: inline-block;
+    padding: 0.15em 0.5em;
+    background: #fff3b0;
+    color: #3a342f;
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    border: 1px dashed #3a342f;
+    border-radius: var(--radius-sm);
+  }
+}

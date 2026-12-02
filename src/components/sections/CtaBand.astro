@@ -1,0 +1,89 @@
+---
+/**
+ * Bloque de cierre "Pedir cita". Aparece al final de todas las páginas
+ * y es el destino del botón de la cabecera (#pedir-cita).
+ */
+import ContactActions from '@/components/ui/ContactActions.astro';
+import OpeningHours from '@/components/ui/OpeningHours.astro';
+import { site } from '@/config/site';
+import arcs from '@/assets/branding/shapes/rosa-2.svg';
+
+interface Props {
+  heading?: string;
+  text?: string;
+}
+const {
+  heading = 'Pide cita en Vértex',
+  text = 'Escríbenos por WhatsApp o llámanos. Te decimos qué disponibilidad hay y resolvemos tus dudas antes de la primera visita.',
+} = Astro.props;
+---
+
+<section id="pedir-cita" class="cta-band section section--inverse" aria-labelledby="pedir-cita-titulo">
+  <img class="cta-band__shape" src={arcs.src} width={arcs.width} height={arcs.height} alt="" loading="lazy" decoding="async" />
+  <div class="wrap cta-band__inner">
+    <div class="stack">
+      <h2 id="pedir-cita-titulo">{heading}</h2>
+      <p class="lead">{text}</p>
+      <ContactActions tone="inverse" location="cierre" />
+    </div>
+    <div class="cta-band__info">
+      <div>
+        <h3 class="eyebrow">Dónde estamos</h3>
+        <address>
+          {site.address.street}<br />
+          {site.address.postalCode} {site.address.city}
+        </address>
+        <p><a href={site.mapsUrl} rel="noopener">Ver en Google Maps</a></p>
+      </div>
+      <div>
+        <h3 class="eyebrow">Horario</h3>
+        <OpeningHours compact />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    position: relative;
+    overflow: clip;
+  }
+
+  .cta-band__shape {
+    position: absolute;
+    inset-block-end: -18%;
+    inset-inline-end: -4rem;
+    inline-size: clamp(9rem, 22vw, 20rem);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  .cta-band__inner {
+    position: relative;
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .cta-band__info {
+    display: grid;
+    gap: var(--space-lg);
+    align-content: start;
+    font-size: var(--text-sm);
+
+    & > div {
+      display: grid;
+      gap: var(--space-2xs);
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .cta-band__inner {
+      grid-template-columns: 1.5fr 1fr;
+    }
+
+    .cta-band__info {
+      padding-inline-start: var(--space-xl);
+      border-inline-start: var(--border);
+    }
+  }
+</style>

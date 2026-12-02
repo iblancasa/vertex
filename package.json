@@ -1,0 +1,30 @@
+{
+  "name": "vertexcentro-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Web estática de Vértex Fisioterapia (Granada)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:prod": "SITE_ENV=production astro build && node scripts/check-dist.mjs --production",
+    "preview": "astro preview",
+    "check": "astro check",
+    "check:dist": "node scripts/check-dist.mjs",
+    "test": "playwright test",
+    "lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.6",
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/work-sans": "^5.3.0",
+    "@playwright/test": "^1.65.1",
+    "astro": "^7.4.13",
+    "sharp": "^0.35.5",
+    "typescript": "^6.0.3"
+  }
+}

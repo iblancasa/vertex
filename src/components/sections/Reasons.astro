@@ -1,0 +1,88 @@
+---
+/** Entrada por síntomas: lista tipográfica de motivos de consulta. */
+import { getReasons, getPagesByUrl } from '@/lib/content';
+
+const reasons = await getReasons();
+// El dolor persistente se explica en la página de dolor crónico.
+const [chronic] = await getPagesByUrl(['/fisioterapia/dolor-cronico/']);
+const items = [
+  ...reasons.map((r) => ({ href: r.data.url, label: r.data.navLabel })),
+  ...(chronic ? [{ href: chronic.data.url, label: 'Dolor persistente' }] : []),
+];
+---
+
+{
+  items.length > 0 && (
+    <section class="section" aria-labelledby="motivos-titulo">
+      <div class="wrap reasons">
+        <header class="stack">
+          <p class="eyebrow">Motivos de consulta</p>
+          <h2 id="motivos-titulo">¿Qué te ocurre?</h2>
+          <p class="measure muted">
+            No hace falta saber qué tratamiento necesitas. Empieza por lo que notas y te explicamos qué puede estar
+            pasando y cuándo tiene sentido acudir a fisioterapia.
+          </p>
+          <p>
+            <a class="arrow-link" href="/motivos-de-consulta/">Todos los motivos de consulta</a>
+          </p>
+        </header>
+
+        <ul class="reasons__list">
+          {items.map((item) => (
+            <li>
+              <a href={item.href}>
+                <span>{item.label}</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .reasons {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .reasons__list {
+    border-block-start: var(--border-strong);
+
+    & a {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding-block: var(--space-sm);
+      border-block-end: var(--border);
+      font-size: var(--text-2xl);
+      font-weight: var(--weight-light);
+      letter-spacing: var(--tracking-tight);
+      line-height: 1.15;
+      text-decoration: none;
+      transition:
+        padding-inline-start var(--duration-base) var(--ease-out),
+        color var(--duration-fast) var(--ease-out);
+
+      & span:last-child {
+        font-size: var(--text-lg);
+        color: var(--brand-orange);
+      }
+
+      &:hover {
+        padding-inline-start: var(--space-xs);
+      }
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .reasons {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+  }
+</style>

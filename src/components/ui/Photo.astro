@@ -1,0 +1,96 @@
+---
+/**
+ * Fotografía del sitio a partir de su id en src/config/photos.ts.
+ * Si el archivo existe en src/assets/images/ genera AVIF y WebP responsive.
+ * Si no existe, pinta un marcador provisional con formas del branding.
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { photos, type PhotoId } from '@/config/photos';
+import { showEditorialNotices } from '@/config/env';
+import arcs from '@/assets/branding/shapes/verde-3.svg';
+
+interface Props {
+  id: PhotoId;
+  /** Proporción CSS del recorte, p. ej. "4 / 5". */
+  ratio?: string;
+  /** Atributo sizes para elegir la variante adecuada. */
+  sizes?: string;
+  /** true solo para la imagen principal de la página (candidata a LCP). */
+  priority?: boolean;
+  /** Recorte superior en arco, eco de los círculos del logotipo. */
+  arch?: boolean;
+  class?: string;
+}
+
+const { id, ratio = '4 / 3', sizes = '(min-width: 56rem) 50vw, 100vw', priority = false, arch = false, class: className } = Astro.props;
+const photo = photos[id];
+
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/*.{jpg,jpeg,png,webp,avif}', { eager: true });
+const match = Object.entries(files).find(([path]) => path.split('/').pop()?.replace(/\.\w+$/, '') === photo.file);
+const image = match?.[1].default;
+---
+
+<figure class:list={['photo', arch && 'photo--arch', className]} style={`--photo-ratio: ${ratio}`}>
+  {
+    image ? (
+      <Picture
+        src={image}
+        alt={photo.alt}
+        formats={['avif', 'webp']}
+        widths={[400, 640, 960, 1280, 1600]}
+        sizes={sizes}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : undefined}
+        decoding={priority ? 'sync' : 'async'}
+      />
+    ) : (
+      <div class="photo__placeholder" role="img" aria-label={`Fotografía pendiente: ${photo.alt}`}>
+        <img src={arcs.src} width={arcs.width} height={arcs.height} alt="" loading="lazy" decoding="async" />
+        {showEditorialNotices && <span class="editorial-notice">Foto provisional: {photo.pending}</span>}
+      </div>
+    )
+  }
+</figure>
+
+<style>
+  .photo {
+    aspect-ratio: var(--photo-ratio);
+    overflow: hidden;
+    background: var(--brand-sand);
+    border-radius: var(--radius-sm);
+  }
+
+  .photo--arch {
+    border-radius: var(--radius-arch);
+  }
+
+  .photo :global(img) {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .photo__placeholder {
+    position: relative;
+    display: grid;
+    place-items: end center;
+    inline-size: 100%;
+    block-size: 100%;
+    background: linear-gradient(to bottom, var(--brand-sand), color-mix(in srgb, var(--brand-clay) 45%, var(--brand-sand)));
+  }
+
+  .photo__placeholder > :global(img) {
+    inline-size: 82%;
+    block-size: auto;
+    object-fit: contain;
+    opacity: 0.7;
+  }
+
+  .photo__placeholder .editorial-notice {
+    position: absolute;
+    inset-block-start: 38%;
+    inset-inline: 8%;
+    text-align: center;
+  }
+</style>

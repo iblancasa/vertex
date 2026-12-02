@@ -1,0 +1,64 @@
+---
+/**
+ * Barra de contacto fija en móvil. Dos acciones: WhatsApp y llamada.
+ * Reserva su altura en el <body> para no tapar contenido.
+ */
+import { telHref, whatsappHref } from '@/config/site';
+---
+
+<div class="contact-bar" role="region" aria-label="Contacto rápido">
+  <a class="contact-bar__action contact-bar__action--primary" href={whatsappHref} rel="noopener" data-cta="whatsapp" data-cta-location="barra-movil">WhatsApp</a>
+  <a class="contact-bar__action" href={telHref} data-cta="telefono" data-cta-location="barra-movil">Llamar</a>
+</div>
+
+<style is:global>
+  @layer components {
+    .contact-bar {
+      display: none;
+    }
+
+    @media (max-width: 47.99rem) {
+      :root {
+        --contact-bar-height: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+        scroll-padding-block-end: var(--contact-bar-height);
+      }
+
+      .contact-bar {
+        position: fixed;
+        inset: auto 0 0 0;
+        z-index: 10;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        block-size: var(--contact-bar-height);
+        padding-block-end: env(safe-area-inset-bottom, 0px);
+        background: var(--brand-ink);
+        border-block-start: 1px solid var(--brand-ink);
+      }
+
+      .contact-bar__action {
+        display: grid;
+        place-items: center;
+        color: var(--brand-paper);
+        font-size: var(--text-sm);
+        font-weight: var(--weight-medium);
+        text-decoration: none;
+      }
+
+      .contact-bar__action--primary {
+        background: var(--brand-orange);
+        color: var(--brand-ink);
+      }
+
+      .contact-bar__action:focus-visible {
+        outline-offset: -4px;
+        outline-color: var(--brand-paper);
+      }
+    }
+
+    @media print {
+      .contact-bar {
+        display: none;
+      }
+    }
+  }
+</style>

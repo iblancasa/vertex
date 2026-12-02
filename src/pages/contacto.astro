@@ -1,0 +1,152 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import Location from '@/components/sections/Location.astro';
+import Faq from '@/components/ui/Faq.astro';
+import { generalFaqs } from '@/content/faqs';
+import { site } from '@/config/site';
+import { accessModes, accessReviewed, mapsSearchUrl } from '@/content/access';
+
+const breadcrumbs = [
+  { label: 'Inicio', href: '/' },
+  { label: 'Contacto', href: '/contacto/' },
+];
+const faqs = generalFaqs.filter((f) => f.group === 'Citas' || f.group === 'Primera visita').map(({ q, a }) => ({ q, a }));
+---
+
+<BaseLayout
+  title="Contacto y cita: Vértex, Calle Martínez Campos 14, Granada"
+  description={`Pide cita en Vértex por WhatsApp o en el ${site.phone.display}. Calle Martínez Campos, 14, 18005 Granada. Horario y cómo llegar en metro, autobús o coche.`}
+  breadcrumbs={breadcrumbs}
+  hideCta
+>
+  <div class="wrap contact-crumbs"><Breadcrumbs items={breadcrumbs} /></div>
+  <Location heading="Contacto y cómo llegar" headingLevel="h1" />
+
+  <section class="section" aria-labelledby="como-llegar">
+    <div class="wrap access">
+      <header class="stack">
+        <p class="eyebrow">Cómo llegar</p>
+        <h2 id="como-llegar">En metro, en autobús o en coche</h2>
+        <p class="muted">
+          La clínica está en el número 14 de la calle Martínez Campos, en el barrio de Ronda, junto a la calle Recogidas
+          y cerca de Camino de Ronda.
+        </p>
+        <p><a class="arrow-link" href={site.mapsUrl} rel="noopener">Ver la ruta en Google Maps</a></p>
+      </header>
+
+      <div>
+        <dl class="access__list">
+          {
+            accessModes.map((mode) => (
+              <div class="access__row">
+                <dt>{mode.title}</dt>
+                <dd>
+                  {mode.paragraphs.map((text) => <p>{text}</p>)}
+                  {mode.places && (
+                    <ul>
+                      {mode.places.map((place) => (
+                        <li>
+                          <a href={mapsSearchUrl(place.mapsQuery)} rel="noopener external">{place.name}</a>, {place.detail}.
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {mode.link && (
+                    <p>
+                      <a href={mode.link.href} rel="noopener external">{mode.link.label}</a>
+                    </p>
+                  )}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="access__note muted">
+          Tiempos a pie aproximados. Información revisada en {accessReviewed}: las líneas y las normas de acceso pueden
+          cambiar.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" aria-labelledby="antes-titulo">
+    <div class="wrap contact-grid">
+      <div class="stack">
+        <h2 id="antes-titulo">Antes de escribirnos</h2>
+        <p class="measure muted">
+          Para pedir cita basta con tu nombre y una idea general de lo que te ocurre. No hace falta que envíes informes
+          ni datos médicos detallados por WhatsApp: lo vemos con calma en la consulta.
+        </p>
+      </div>
+      <Faq items={faqs} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-crumbs {
+    padding-block: var(--space-sm);
+  }
+
+  .contact-grid,
+  .access {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
+  }
+
+  .access__list {
+    margin: 0;
+    border-block-start: var(--border-strong);
+  }
+
+  .access__row {
+    display: grid;
+    gap: var(--space-2xs);
+    padding-block: var(--space-md);
+    border-block-end: var(--border);
+
+    & dt {
+      font-size: var(--text-lg);
+      letter-spacing: -0.01em;
+    }
+
+    & dd {
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--color-text-muted);
+    }
+
+    & ul {
+      margin: 0;
+      padding-inline-start: 1.2em;
+      display: grid;
+      gap: var(--space-3xs);
+    }
+
+    & a {
+      display: inline-block;
+      padding-block: 0.3em;
+    }
+  }
+
+  .access__note {
+    margin-block-start: var(--space-sm);
+    font-size: var(--text-sm);
+  }
+
+  @media (min-width: 56rem) {
+    .contact-grid,
+    .access {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+
+    .access__row {
+      grid-template-columns: 13rem minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+  }
+</style>

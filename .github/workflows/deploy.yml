@@ -1,0 +1,80 @@
+# Build, verificación y despliegue en GitHub Pages.
+#
+# El despliegue NO es automático: solo se lanza a mano desde la pestaña Actions
+# (workflow_dispatch) marcando la casilla "deploy". Los push a main y los pull
+# requests únicamente compilan y verifican.
+#
+# Requisitos previos (ver docs/launch-checklist.md):
+#  - Settings > Pages > Source: "GitHub Actions".
+#  - Settings > Pages > Custom domain: vertexcentro.com (con Actions el archivo
+#    CNAME se ignora; el dominio se conserva en esa configuración).
+name: Web
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: 'Publicar en producción (vertexcentro.com)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Compilar y verificar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      # Build de revisión: incluye borradores. Sobre él corren las pruebas.
+      - run: npm run build
+      - run: npm run check:dist
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project=chromium
+
+  build-production:
+    name: Build de producción
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # Solo contenido con revisión clínica aprobada. Falla si faltan datos
+      # obligatorios del negocio, hay enlaces rotos o quedan avisos editoriales.
+      - run: npm run build:prod
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    name: Publicar en GitHub Pages
+    needs: build-production
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

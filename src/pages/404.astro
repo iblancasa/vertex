@@ -1,0 +1,42 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { mainNav } from '@/config/navigation';
+import arcs from '@/assets/branding/shapes/verde-3.svg';
+---
+
+<BaseLayout title="Página no encontrada | Vértex" description="La página que buscas no existe o ha cambiado de dirección." noindex>
+  <section class="section not-found">
+    <div class="wrap stack">
+      <p class="eyebrow">Error 404</p>
+      <h1>No encontramos esta página</h1>
+      <p class="lead">Puede que la dirección haya cambiado. Desde aquí puedes volver a lo importante.</p>
+      <ul class="not-found__links">
+        <li><a class="arrow-link" href="/">Inicio</a></li>
+        {mainNav.map((item) => <li><a class="arrow-link" href={item.href}>{item.label}</a></li>)}
+      </ul>
+      <img src={arcs.src} width={arcs.width} height={arcs.height} alt="" />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found h1 {
+    font-size: var(--text-3xl);
+  }
+
+  .not-found__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-lg);
+
+    & a {
+      padding-block: 0.4em;
+    }
+  }
+
+  .not-found img {
+    inline-size: min(100%, 24rem);
+    margin-block-start: var(--space-xl);
+    opacity: 0.6;
+  }
+</style>

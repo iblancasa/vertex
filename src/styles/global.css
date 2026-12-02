@@ -1,0 +1,8 @@
+/* Orden de la cascada. Las capas posteriores ganan a las anteriores. */
+@layer tokens, reset, base, layout, components, utilities;
+
+@import './tokens.css';
+@import './reset.css';
+@import './base.css';
+@import './utilities.css';
+@import './components.css';

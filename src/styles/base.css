@@ -1,0 +1,148 @@
+@layer base {
+  /*
+   * Work Sans variable, alojada en el propio sitio (SIL OFL 1.1).
+   * Un único archivo cubre todos los pesos.
+   */
+  @font-face {
+    font-family: 'Work Sans';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('/fonts/work-sans-latin-wght.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+      U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  /*
+   * Fallback con métricas ajustadas a Work Sans para que el cambio de fuente
+   * no desplace el texto (CLS). Valores calculados con @capsizecss/core a partir de las métricas de ambas fuentes.
+   */
+  @font-face {
+    font-family: 'Work Sans Fallback';
+    src: local('Arial'), local('ArialMT');
+    size-adjust: 111.9334%;
+    ascent-override: 83.0851%;
+    descent-override: 21.7093%;
+    line-gap-override: 0%;
+  }
+
+  html {
+    color-scheme: light;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    line-height: var(--leading-normal);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    hanging-punctuation: first;
+  }
+
+  body {
+    min-block-size: 100dvb;
+    display: flex;
+    flex-direction: column;
+    font-size: var(--text-base);
+    font-weight: var(--weight-regular);
+    padding-block-end: var(--contact-bar-height);
+  }
+
+  main {
+    flex: 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-tight);
+    text-wrap: balance;
+    /* Palabras largas ("temporomandibulares") en pantallas de 320 px */
+    overflow-wrap: break-word;
+    hyphens: auto;
+    hyphenate-limit-chars: 12 5 5;
+  }
+
+  h1 {
+    font-size: var(--text-4xl);
+    font-weight: var(--weight-light);
+    line-height: var(--leading-tight);
+    letter-spacing: -0.035em;
+  }
+
+  h2 {
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-light);
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-medium);
+    letter-spacing: -0.01em;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--color-rule-strong);
+    transition: text-decoration-color var(--duration-fast) var(--ease-out);
+
+    &:hover {
+      text-decoration-color: var(--color-accent);
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+
+  ::selection {
+    background: var(--brand-orange);
+    color: var(--brand-ink);
+  }
+
+  strong {
+    font-weight: var(--weight-semibold);
+  }
+
+  hr {
+    border: 0;
+    border-block-start: var(--border);
+    margin: 0;
+  }
+
+  /* Transición entre páginas (MPA). Mejora progresiva: sin soporte, navegación normal. */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 180ms;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

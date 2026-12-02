@@ -1,0 +1,48 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import Faq from '@/components/ui/Faq.astro';
+import { generalFaqs } from '@/content/faqs';
+
+const groups = ['Citas', 'Primera visita', 'Tratamiento', 'La clínica'] as const;
+---
+
+<PageLayout
+  title="Preguntas frecuentes sobre Vértex, fisioterapia en Granada"
+  description="Cómo pedir cita en Vértex, cómo es la primera visita, si trabajamos con aseguradoras y otras dudas habituales antes de acudir a la clínica en Granada."
+  heading="Preguntas frecuentes"
+  lead="Las dudas más habituales antes de la primera visita. Si la tuya no está aquí, escríbenos o llámanos."
+  crumb="Preguntas frecuentes"
+>
+  <section class="section section--tight">
+    <div class="wrap faq-groups">
+      {
+        groups.map((group) => (
+          <section class="faq-group" aria-labelledby={`faq-${group.toLowerCase().replace(/\s+/g, '-')}`}>
+            <h2 id={`faq-${group.toLowerCase().replace(/\s+/g, '-')}`}>{group}</h2>
+            <Faq items={generalFaqs.filter((f) => f.group === group)} />
+          </section>
+        ))
+      }
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .faq-groups {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .faq-group {
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  @media (min-width: 56rem) {
+    .faq-group {
+      grid-template-columns: 0.5fr 1.5fr;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+  }
+</style>

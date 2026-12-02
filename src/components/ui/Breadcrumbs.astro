@@ -1,0 +1,50 @@
+---
+/** Migas de pan. El último elemento es la página actual. */
+export interface Crumb {
+  label: string;
+  href: string;
+}
+interface Props {
+  items: Crumb[];
+}
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumbs" aria-label="Migas de pan">
+  <ol class="breadcrumbs__list">
+    {
+      items.map((item, i) => (
+        <li>
+          {i < items.length - 1 ? <a href={item.href}>{item.label}</a> : <span aria-current="page">{item.label}</span>}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  .breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25em 0.6em;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  li:not(:last-child)::after {
+    content: '/';
+    margin-inline-start: 0.6em;
+    opacity: 0.6;
+  }
+
+  a {
+    text-decoration-color: transparent;
+    display: inline-block;
+    padding-block: 0.4em;
+  }
+
+  span {
+    display: inline-block;
+    padding-block: 0.4em;
+  }
+</style>

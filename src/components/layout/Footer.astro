@@ -1,0 +1,138 @@
+---
+import { site, telHref, whatsappHref } from '@/config/site';
+import { footerNav, legalNav } from '@/config/navigation';
+import { getServices, getReasons } from '@/lib/content';
+import { showEditorialNotices } from '@/config/env';
+import logo from '@/assets/branding/logo-vertex-completo.svg';
+import OpeningHours from '@/components/ui/OpeningHours.astro';
+
+const services = await getServices();
+const reasons = await getReasons();
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer section--inverse">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <img src={logo.src} width="130" height="140" alt={site.name} loading="lazy" decoding="async" />
+        <p class="muted">{site.descriptor}. Atención individualizada y fisioterapia especializada en ATM.</p>
+      </div>
+
+      <div class="site-footer__contact">
+        <h2 class="site-footer__heading">Contacto</h2>
+        <address>
+          <a href={site.mapsUrl} rel="noopener">{site.address.street}<br />{site.address.postalCode} {site.address.city}</a>
+        </address>
+        <p><a href={telHref}>{site.phone.display}</a></p>
+        <p><a href={whatsappHref} rel="noopener">WhatsApp</a></p>
+        <OpeningHours compact />
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Servicios">
+        <h2 class="site-footer__heading">Servicios</h2>
+        <ul class="site-footer__list">
+          {services.map((s) => <li><a href={s.data.url}>{s.data.navLabel}</a></li>)}
+        </ul>
+      </nav>
+
+      <nav class="site-footer__nav" aria-label="Motivos de consulta y clínica">
+        <h2 class="site-footer__heading">Motivos de consulta</h2>
+        <ul class="site-footer__list">
+          {reasons.map((r) => <li><a href={r.data.url}>{r.data.navLabel}</a></li>)}
+        </ul>
+        <h2 class="site-footer__heading site-footer__heading--spaced">Vértex</h2>
+        <ul class="site-footer__list">
+          {footerNav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          <li><a href={site.reviewsUrl} rel="noopener">Opiniones en Google</a></li>
+          <li><a href={site.social.instagram} rel="noopener me">Instagram</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="site-footer__bottom muted">
+      <p>
+        © {year} {site.name}.
+        {site.nica ? ` Centro sanitario autorizado. NICA ${site.nica}.` : showEditorialNotices && <span class="editorial-notice">Pendiente: NICA</span>}
+      </p>
+      <ul class="site-footer__legal">
+        {legalNav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: var(--space-xl) var(--space-lg);
+    border-block-start: var(--border);
+    font-size: var(--text-sm);
+  }
+
+  .site-footer__top {
+    display: grid;
+    gap: var(--space-xl) var(--space-lg);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  }
+
+  .site-footer__brand {
+    display: grid;
+    gap: var(--space-md);
+    align-content: start;
+    max-inline-size: 22rem;
+
+    & img {
+      inline-size: 6.5rem;
+    }
+  }
+
+  .site-footer__contact {
+    display: grid;
+    gap: var(--space-2xs);
+    align-content: start;
+  }
+
+  .site-footer__heading {
+    margin-block-end: var(--space-xs);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .site-footer__heading--spaced {
+    margin-block-start: var(--space-lg);
+  }
+
+  .site-footer__list {
+    display: grid;
+  }
+
+  .site-footer a {
+    display: inline-block;
+    padding-block: 0.35em;
+    text-decoration-color: transparent;
+
+    &:hover {
+      text-decoration-color: var(--brand-orange);
+    }
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-sm) var(--space-lg);
+    margin-block-start: var(--space-2xl);
+    padding-block-start: var(--space-md);
+    border-block-start: var(--border);
+    font-size: var(--text-xs);
+  }
+
+  .site-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+</style>

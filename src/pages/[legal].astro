@@ -1,0 +1,51 @@
+---
+/**
+ * Páginas legales (/aviso-legal/ y /privacidad/). El texto está en
+ * src/content/legal/*.md y lo facilita la empresa asesora de la clínica.
+ */
+import { getCollection, render } from 'astro:content';
+import PageLayout from '@/layouts/PageLayout.astro';
+import { siteEnv, showEditorialNotices } from '@/config/env';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('legal');
+  return pages.map((entry) => ({ params: { legal: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const draft = entry.data.status === 'borrador';
+
+if (draft && siteEnv === 'production') {
+  throw new Error(`No se puede compilar para producción: src/content/legal/${entry.id}.md sigue en borrador.`);
+}
+---
+
+<PageLayout
+  title={entry.data.seoTitle}
+  description={entry.data.description}
+  heading={entry.data.title}
+  crumb={entry.data.title}
+  hideCta
+>
+  <section class="section section--tight">
+    <div class="wrap">
+      {
+        draft && showEditorialNotices && (
+          <p>
+            <span class="editorial-notice">Texto provisional. Pendiente del texto legal definitivo.</span>
+          </p>
+        )
+      }
+      <div class="prose measure legal-text">
+        <Content />
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .legal-text {
+    margin-block-start: var(--space-md);
+  }
+</style>

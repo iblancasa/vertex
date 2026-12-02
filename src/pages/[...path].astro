@@ -1,0 +1,23 @@
+---
+/**
+ * Genera una página HTML por cada archivo de src/content (servicios y motivos).
+ * La URL sale del campo `url` del frontmatter.
+ */
+import ArticleLayout from '@/layouts/ArticleLayout.astro';
+import { getAllPages, type PageEntry } from '@/lib/content';
+
+export async function getStaticPaths() {
+  const pages = await getAllPages();
+  return pages.map((entry) => ({
+    params: { path: entry.data.url.replace(/^\/|\/$/g, '') },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: PageEntry;
+}
+const { entry } = Astro.props;
+---
+
+<ArticleLayout entry={entry} />

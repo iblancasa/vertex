@@ -1,0 +1,252 @@
+---
+/**
+ * Plantilla de las páginas sanitarias (servicios y motivos de consulta).
+ * El contenido viene de un archivo Markdown de src/content.
+ */
+import { render } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs, { type Crumb } from '@/components/ui/Breadcrumbs.astro';
+import BrandIcon from '@/components/ui/BrandIcon.astro';
+import Faq from '@/components/ui/Faq.astro';
+import ContactActions from '@/components/ui/ContactActions.astro';
+import { showEditorialNotices } from '@/config/env';
+import { getChildren, getPagesByUrl, type PageEntry } from '@/lib/content';
+
+interface Props {
+  entry: PageEntry;
+}
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content, headings } = await render(entry);
+
+const isReason = entry.collection === 'motivos';
+const [parent] = data.parent ? await getPagesByUrl([data.parent]) : [];
+const parentCrumb: Crumb[] = data.parent
+  ? [{ label: parent?.data.navLabel ?? 'Motivos de consulta', href: data.parent }]
+  : [];
+const breadcrumbs: Crumb[] = [{ label: 'Inicio', href: '/' }, ...parentCrumb, { label: data.navLabel, href: data.url }];
+
+const children = await getChildren(data.url);
+const related = await getPagesByUrl(data.related);
+const toc = headings.filter((h) => h.depth === 2);
+const approved = data.review.status === 'aprobado';
+
+const eyebrow = isReason ? 'Motivo de consulta' : data.area === 'complementario' ? 'Servicio complementario' : 'Fisioterapia';
+const about = data.about ?? { type: isReason ? 'MedicalSignOrSymptom' : 'MedicalTherapy', name: data.navLabel };
+---
+
+<BaseLayout
+  title={data.seoTitle}
+  description={data.description}
+  breadcrumbs={breadcrumbs}
+  schema={{ medical: true, about, dateModified: data.updated, lastReviewed: approved ? data.review.date : undefined }}
+  ctaHeading={isReason ? '¿Quieres que lo valoremos?' : `Pide cita en Vértex`}
+>
+  <article>
+    <header class="article-header">
+      <div class="wrap">
+        <Breadcrumbs items={breadcrumbs} />
+        <div class="article-header__grid">
+          <div class="stack">
+            <p class="eyebrow">{eyebrow}</p>
+            <h1>{data.title}</h1>
+            <p class="lead article-header__lead">{data.lead}</p>
+            {
+              showEditorialNotices && !approved && (
+                <p>
+                  <span class="editorial-notice">Borrador pendiente de revisión clínica. No se publica en producción.</span>
+                </p>
+              )
+            }
+            <ContactActions location="cabecera-articulo" />
+          </div>
+          {
+            data.icon && (
+              <div class="article-header__icon">
+                <BrandIcon name={data.icon} size={200} />
+              </div>
+            )
+          }
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap article-body">
+      {
+        toc.length > 2 && (
+          <nav class="article-toc" aria-labelledby="toc-titulo">
+            <h2 id="toc-titulo" class="eyebrow">En esta página</h2>
+            <ol>
+              {toc.map((h) => (
+                <li>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+              {data.faqs.length > 0 && <li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>}
+            </ol>
+          </nav>
+        )
+      }
+
+      <div class="article-main">
+        <div class="prose">
+          <Content />
+        </div>
+
+        {
+          children.length > 0 && (
+            <section class="article-section" aria-labelledby="hijas-titulo">
+              <h2 id="hijas-titulo">Especialidades y técnicas</h2>
+              <ul class="link-rows">
+                {children.map((c) => (
+                  <li>
+                    <a href={c.data.url}>
+                      <strong>{c.data.navLabel}</strong>
+                      <span class="muted">{c.data.summary}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        {
+          data.faqs.length > 0 && (
+            <section class="article-section" aria-labelledby="preguntas-frecuentes">
+              <h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
+              <Faq items={data.faqs} />
+            </section>
+          )
+        }
+
+        {
+          related.length > 0 && (
+            <section class="article-section" aria-labelledby="relacionado-titulo">
+              <h2 id="relacionado-titulo">Relacionado</h2>
+              <ul class="link-rows">
+                {related.map((r) => (
+                  <li>
+                    <a href={r.data.url}>
+                      <strong>{r.data.navLabel}</strong>
+                      <span class="muted">{r.data.summary}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .article-header {
+    padding-block: var(--space-sm) var(--space-xl);
+    border-block-end: var(--border);
+  }
+
+  .article-header__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-lg);
+    margin-block-start: var(--space-lg);
+    align-items: center;
+  }
+
+  .article-header h1 {
+    font-size: var(--text-3xl);
+    max-inline-size: 18ch;
+  }
+
+  .article-header__lead {
+    max-inline-size: 58ch;
+  }
+
+  .article-header__icon {
+    display: none;
+  }
+
+  .article-body {
+    display: grid;
+    gap: var(--space-xl);
+    padding-block: var(--space-xl) var(--space-2xl);
+  }
+
+  /* El índice solo aparece cuando hay columna lateral */
+  .article-toc {
+    display: none;
+    font-size: var(--text-sm);
+
+    & ol {
+      margin: var(--space-xs) 0 0;
+      padding: 0;
+      list-style: none;
+      border-block-start: var(--border);
+    }
+
+    & a {
+      display: block;
+      padding-block: 0.55em;
+      border-block-end: var(--border);
+      text-decoration: none;
+      color: var(--color-text-muted);
+
+      &:hover {
+        color: var(--color-text);
+      }
+    }
+  }
+
+  .article-main {
+    min-inline-size: 0;
+    max-inline-size: 46rem;
+  }
+
+  .article-section {
+    margin-block-start: var(--space-xl);
+
+    & > h2 {
+      margin-block-end: var(--space-md);
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .article-header__grid {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-2xl);
+    }
+
+    .article-header__icon {
+      display: grid;
+      place-items: center;
+      inline-size: 15rem;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--brand-sand);
+
+      & :global(img) {
+        inline-size: 58%;
+        block-size: auto;
+        max-block-size: 62%;
+        object-fit: contain;
+      }
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .article-body {
+      grid-template-columns: 15rem minmax(0, 1fr);
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+
+    .article-toc {
+      display: block;
+      position: sticky;
+      inset-block-start: var(--space-lg);
+    }
+  }
+</style>

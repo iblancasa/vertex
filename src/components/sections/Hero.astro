@@ -1,0 +1,77 @@
+---
+import ContactActions from '@/components/ui/ContactActions.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { site } from '@/config/site';
+import circle from '@/assets/branding/shapes/rosa-1.svg';
+---
+
+<section class="hero">
+  <div class="wrap hero__inner">
+    <div class="hero__text stack">
+      <p class="eyebrow">Fisioterapia · Centro de Granada</p>
+      <h1>Tu clínica de fisioterapia en Granada</h1>
+      <p class="lead">
+        En Vértex valoramos tu caso con calma y planteamos un tratamiento a tu medida. Tratamos dolor de espalda y cuello,
+        suelo pélvico y dolor persistente, y contamos con fisioterapia especializada en la articulación de la mandíbula
+        (ATM).
+      </p>
+      <ContactActions location="hero" />
+      <p class="hero__place muted">
+        {site.address.street} · Barrio de Ronda · {site.address.postalCode} {site.address.city}
+      </p>
+    </div>
+
+    <div class="hero__media">
+      <img class="hero__shape" src={circle.src} width={circle.width} height={circle.height} alt="" />
+      <Photo id="hero-sala" ratio="4 / 5" arch priority sizes="(min-width: 56rem) 38vw, 90vw" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--space-xl) var(--space-2xl);
+    overflow: clip;
+  }
+
+  .hero__inner {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .hero__text {
+    --stack-gap: var(--space-md);
+  }
+
+  .hero__place {
+    font-size: var(--text-sm);
+  }
+
+  .hero__media {
+    position: relative;
+    max-inline-size: 30rem;
+    inline-size: 100%;
+    justify-self: center;
+  }
+
+  /* Círculo del branding que asoma tras la foto */
+  .hero__shape {
+    position: absolute;
+    inset-block-end: -7%;
+    inset-inline-start: -14%;
+    inline-size: 46%;
+    z-index: -1;
+  }
+
+  @media (min-width: 56rem) {
+    .hero__inner {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: var(--space-2xl);
+    }
+
+    .hero__media {
+      justify-self: end;
+    }
+  }
+</style>

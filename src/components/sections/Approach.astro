@@ -1,0 +1,72 @@
+---
+/** Nuestra forma de trabajar. Tres ideas, sin tarjetas. */
+import { site } from '@/config/site';
+
+const steps = [
+  {
+    title: 'Primero, entender',
+    text: 'La primera visita empieza con una conversación y una exploración. Antes de tratar queremos saber qué te pasa, desde cuándo y qué necesitas recuperar.',
+  },
+  {
+    title: 'Un plan para ti',
+    text: 'Te explicamos qué hemos encontrado y qué proponemos. El tratamiento se adapta a tu caso y a tu ritmo, y se revisa según evolucionas.',
+  },
+  {
+    title: 'Hablar claro',
+    text: 'Te decimos qué puede aportar la fisioterapia en tu situación y qué no. Si tu caso necesita otro profesional sanitario, te lo indicamos.',
+  },
+];
+---
+
+<section class="section section--alt" aria-labelledby="forma-titulo">
+  <div class="wrap">
+    <header class="approach__header stack">
+      <p class="eyebrow">Nuestra forma de trabajar</p>
+      <h2 id="forma-titulo">Atención individualizada, sin prisas</h2>
+      {
+        site.sessionMinutes && (
+          <p class="measure">Cada sesión dura unos {site.sessionMinutes} minutos, tiempo suficiente para valorar, tratar y explicarte qué estamos haciendo.</p>
+        )
+      }
+    </header>
+
+    <ol class="approach__steps">
+      {
+        steps.map((step, i) => (
+          <li>
+            <span class="approach__number" aria-hidden="true">{i + 1}</span>
+            <h3>{step.title}</h3>
+            <p class="muted">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .approach__header {
+    margin-block-end: var(--space-xl);
+  }
+
+  .approach__steps {
+    display: grid;
+    gap: var(--space-xl) var(--space-lg);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+
+    & li {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      padding-block-start: var(--space-md);
+      border-block-start: var(--border-strong);
+    }
+  }
+
+  .approach__number {
+    font-size: var(--text-3xl);
+    font-weight: var(--weight-light);
+    line-height: 1;
+    color: var(--brand-olive);
+  }
+</style>

@@ -1,0 +1,52 @@
+---
+/** Horario de la clínica. Sale de site.hours. Si está pendiente, lo avisa en revisión. */
+import { site } from '@/config/site';
+import { showEditorialNotices } from '@/config/env';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+{
+  site.hours ? (
+    <dl class:list={['hours', compact && 'hours--compact']}>
+      {site.hours.map((block) => (
+        <div class="hours__row">
+          <dt>{block.label}</dt>
+          <dd>{block.slots.map(([open, close]) => `${open} a ${close}`).join(' y ')}</dd>
+        </div>
+      ))}
+    </dl>
+  ) : showEditorialNotices ? (
+    <p>
+      <span class="editorial-notice">Pendiente: horario confirmado</span>
+    </p>
+  ) : (
+    <p>Consulta el horario por teléfono o WhatsApp.</p>
+  )
+}
+
+<style>
+  .hours {
+    display: grid;
+    gap: var(--space-2xs);
+    margin: 0;
+  }
+
+  .hours__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-sm);
+    justify-content: space-between;
+  }
+
+  .hours--compact .hours__row {
+    justify-content: flex-start;
+  }
+
+  dt {
+    font-weight: var(--weight-medium);
+  }
+</style>

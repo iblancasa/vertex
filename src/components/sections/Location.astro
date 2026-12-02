@@ -1,0 +1,107 @@
+---
+/**
+ * Ubicación y contacto. Sin iframe de mapa: un enlace a Google Maps
+ * conserva el rendimiento y la privacidad.
+ */
+import ContactActions from '@/components/ui/ContactActions.astro';
+import OpeningHours from '@/components/ui/OpeningHours.astro';
+import Photo from '@/components/ui/Photo.astro';
+import { site, telHref, mobileHref } from '@/config/site';
+
+interface Props {
+  heading?: string;
+  headingLevel?: 'h1' | 'h2';
+}
+const { heading = 'Dónde estamos y cómo pedir cita', headingLevel: H = 'h2' } = Astro.props;
+---
+
+<section id="pedir-cita" class="section section--inverse" aria-labelledby="ubicacion-titulo">
+  <div class="wrap location">
+    <div class="stack">
+      <p class="eyebrow">Ubicación y contacto</p>
+      <H id="ubicacion-titulo" class="location__heading">{heading}</H>
+      <p class="lead">
+        Escríbenos por WhatsApp o llámanos. Te decimos qué disponibilidad hay y resolvemos tus dudas antes de la primera
+        visita.
+      </p>
+      <ContactActions tone="inverse" location="ubicacion" />
+
+      <dl class="location__data">
+        <div>
+          <dt class="eyebrow">Dirección</dt>
+          <dd>
+            <address>
+              {site.address.street}<br />
+              Barrio de Ronda<br />
+              {site.address.postalCode} {site.address.city}
+            </address>
+            <a href={site.mapsUrl} rel="noopener">Abrir en Google Maps</a>
+          </dd>
+        </div>
+        <div>
+          <dt class="eyebrow">Horario</dt>
+          <dd><OpeningHours /></dd>
+        </div>
+        <div>
+          <dt class="eyebrow">Teléfono y correo</dt>
+          <dd>
+            <a href={telHref}>{site.phone.display}</a>
+            <a href={mobileHref}>{site.mobile.display}</a>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={site.reviewsUrl} rel="noopener">Opiniones de pacientes en Google</a>
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <Photo id="fachada" ratio="4 / 5" sizes="(min-width: 56rem) 36vw, 90vw" />
+  </div>
+</section>
+
+<style>
+  .location {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+
+  .location__heading {
+    font-size: var(--text-3xl);
+    font-weight: var(--weight-light);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .location__data {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: var(--space-lg);
+    margin: var(--space-md) 0 0;
+    padding-block-start: var(--space-lg);
+    border-block-start: var(--border);
+    font-size: var(--text-sm);
+
+    & > div {
+      display: grid;
+      gap: var(--space-2xs);
+      align-content: start;
+    }
+
+    & dd {
+      display: grid;
+      gap: var(--space-2xs);
+    }
+
+    & a {
+      justify-self: start;
+      padding-block: 0.3em;
+    }
+  }
+
+  @media (min-width: 56rem) {
+    .location {
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: var(--space-2xl);
+    }
+  }
+</style>

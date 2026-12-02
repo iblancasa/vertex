@@ -1,0 +1,32 @@
+---
+import Faq from '@/components/ui/Faq.astro';
+import { generalFaqs } from '@/content/faqs';
+
+const items = generalFaqs.filter((f) => f.home);
+---
+
+<section class="section section--alt" aria-labelledby="faq-titulo">
+  <div class="wrap home-faq">
+    <header class="stack">
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2 id="faq-titulo">Antes de tu primera visita</h2>
+      <p><a class="arrow-link" href="/preguntas-frecuentes/">Ver todas las preguntas</a></p>
+    </header>
+    <Faq items={items} />
+  </div>
+</section>
+
+<style>
+  .home-faq {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  @media (min-width: 56rem) {
+    .home-faq {
+      grid-template-columns: 0.7fr 1.3fr;
+      gap: var(--space-2xl);
+      align-items: start;
+    }
+  }
+</style>
