@@ -16,7 +16,7 @@ export const GET: APIRoute = async () => {
   const hours = site.hours?.map((h) => `${h.label}: ${h.slots.map(([o, c]) => `${o}-${c}`).join(' y ')}`).join('. ');
 
   const body = [
-    `# ${site.alternateName}`,
+    `# ${site.name}`,
     '',
     `> ${site.name} es una clínica privada de fisioterapia en el centro de Granada (España), con atención individualizada y fisioterapia especializada en la articulación temporomandibular (ATM).`,
     '',

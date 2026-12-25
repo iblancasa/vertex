@@ -56,7 +56,8 @@ about:
   name: Bruxismo
 updated: 2026-11-27
 review:
-  status: pendiente
+  status: aprobado
+  date: 2026-12-25
 ---
 
 ## Bruxismo de sueño y bruxismo de vigilia: no son lo mismo

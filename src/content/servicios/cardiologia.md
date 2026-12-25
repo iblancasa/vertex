@@ -38,7 +38,8 @@ references:
     year: 2025
 updated: 2026-11-27
 review:
-  status: pendiente
+  status: aprobado
+  date: 2026-12-25
 ---
 
 ## Cuándo llamar al 112 y no pedir cita
@@ -74,4 +75,4 @@ Una consulta ayuda a saber cómo estás y a tomar decisiones. No garantiza que n
 
 ## Cómo pedir información
 
-Qué incluye la consulta, la disponibilidad y lo que debes llevar te lo confirmamos cuando pides información. Puedes hacerlo desde la página de [contacto](/contacto/) de Vértex, en el centro de Granada. Si estás en tratamiento de fisioterapia o de [pilates terapéutico](/pilates-terapeutico/) y el cardiólogo te da indicaciones sobre el ejercicio, coméntalo para que las tengamos en cuenta en tu plan.
+La disponibilidad y lo que debes llevar te lo confirmamos cuando pides información. Puedes hacerlo desde la página de [contacto](/contacto/) de Vértex, en el centro de Granada. Si estás en tratamiento de fisioterapia o de [pilates terapéutico](/pilates-terapeutico/) y el cardiólogo te da indicaciones sobre el ejercicio, coméntalo para que las tengamos en cuenta en tu plan.

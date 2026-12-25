@@ -30,7 +30,7 @@ const complementary = services.filter((s) => s.data.area === 'complementario');
         </p>
         <p>
           Además de la fisioterapia general, contamos con fisioterapia especializada en
-          <a href="/fisioterapia/atm/">ATM y trastornos temporomandibulares</a>, suelo pélvico y dolor crónico.
+          <a href="/fisioterapia/atm/">ATM y trastornos temporomandibulares</a> y dolor crónico.
         </p>
       </div>
     </div>
@@ -89,8 +89,11 @@ const complementary = services.filter((s) => s.data.area === 'complementario');
       <h2 id="espacio-titulo">El espacio</h2>
       <div class="clinic-space__photos">
         <Photo id="sala-tratamiento" ratio="4 / 3" sizes="(min-width: 56rem) 30vw, 50vw" />
-        <Photo id="sala-ejercicio" ratio="4 / 3" sizes="(min-width: 56rem) 30vw, 50vw" />
-        <Photo id="detalle" ratio="4 / 3" sizes="(min-width: 56rem) 30vw, 100vw" />
+        <Photo id="sala-espera" ratio="4 / 3" sizes="(min-width: 56rem) 30vw, 50vw" />
+        <Photo id="pasillo" ratio="4 / 3" sizes="(min-width: 56rem) 30vw, 50vw" />
+        <Photo id="sala-tratamiento-2" ratio="4 / 3" sizes="(min-width: 56rem) 30vw, 50vw" />
+        <Photo id="detalle" ratio="4 / 3" sizes="(min-width: 56rem) 30vw, 50vw" />
+        <Photo id="material-ejercicio" ratio="4 / 3" sizes="(min-width: 56rem) 30vw, 50vw" />
       </div>
     </div>
   </section>
@@ -124,7 +127,7 @@ const complementary = services.filter((s) => s.data.area === 'complementario');
           La información sanitaria de esta web es de carácter general y no sustituye una valoración individual.
         </p>
       </div>
-      <Photo id="fachada" ratio="4 / 5" arch sizes="(min-width: 56rem) 34vw, 90vw" />
+      <Photo id="fachada" ratio="4 / 5" sizes="(min-width: 56rem) 34vw, 90vw" />
     </div>
   </section>
 </PageLayout>
@@ -177,11 +180,6 @@ const complementary = services.filter((s) => s.data.area === 'complementario');
     }
   }
 
-  /* Tres fotos: en móvil la tercera ocupa la fila completa. */
-  .clinic-space__photos > :global(:last-child) {
-    grid-column: 1 / -1;
-  }
-
   @media (min-width: 56rem) {
     .clinic-intro {
       grid-template-columns: 1.2fr 0.8fr;
@@ -200,10 +198,6 @@ const complementary = services.filter((s) => s.data.area === 'complementario');
 
     .clinic-space__photos {
       grid-template-columns: repeat(3, 1fr);
-
-      & > :global(:last-child) {
-        grid-column: auto;
-      }
     }
   }
 </style>

@@ -16,7 +16,6 @@ export function clinicSchema(services: PageEntry[]): Json {
     '@type': 'MedicalClinic',
     '@id': site.clinicId,
     name: site.name,
-    alternateName: site.alternateName,
     description:
       'Clínica de fisioterapia en el centro de Granada. Atención individualizada y fisioterapia especializada en la articulación temporomandibular (ATM).',
     url: abs('/'),
@@ -59,7 +58,7 @@ export function websiteSchema(): Json {
     '@type': 'WebSite',
     '@id': site.websiteId,
     url: abs('/'),
-    name: site.alternateName,
+    name: site.name,
     inLanguage: site.locale,
     publisher: { '@id': site.clinicId },
   };

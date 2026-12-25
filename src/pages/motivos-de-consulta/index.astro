@@ -5,7 +5,6 @@ import { getReasons, getPagesByUrl } from '@/lib/content';
 
 const reasons = await getReasons();
 const [chronic] = await getPagesByUrl(['/fisioterapia/dolor-cronico/']);
-const [pelvic] = await getPagesByUrl(['/fisioterapia/suelo-pelvico/']);
 ---
 
 <PageLayout
@@ -33,29 +32,19 @@ const [pelvic] = await getPagesByUrl(['/fisioterapia/suelo-pelvico/']);
       </ul>
 
       {
-        (chronic || pelvic) && (
+        chronic && (
           <div class="reason-more stack">
             <h2>Otras situaciones</h2>
             <p class="measure muted">
               Algunos motivos de consulta se explican dentro de la página de su especialidad.
             </p>
             <ul class="link-rows">
-              {chronic && (
-                <li>
-                  <a href={chronic.data.url}>
-                    <strong>Dolor que dura más de tres meses</strong>
-                    <span class="muted">Qué es el dolor persistente y cómo se aborda desde la fisioterapia.</span>
-                  </a>
-                </li>
-              )}
-              {pelvic && (
-                <li>
-                  <a href={pelvic.data.url}>
-                    <strong>Pérdidas de orina, dolor pélvico o recuperación posparto</strong>
-                    <span class="muted">Fisioterapia de suelo pélvico: valoración y tratamiento.</span>
-                  </a>
-                </li>
-              )}
+              <li>
+                <a href={chronic.data.url}>
+                  <strong>Dolor que dura más de tres meses</strong>
+                  <span class="muted">Qué es el dolor persistente y cómo se aborda desde la fisioterapia.</span>
+                </a>
+              </li>
             </ul>
           </div>
         )

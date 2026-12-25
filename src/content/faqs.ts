@@ -27,7 +27,7 @@ export const generalFaqs: GeneralFaq[] = [
     group: 'Citas',
     home: true,
     q: '¿Trabajáis con aseguradoras o mutuas?',
-    a: 'No. Vértex es una clínica privada y no trabaja con aseguradoras. Si lo necesitas, te entregamos factura de cada sesión.',
+    a: 'No. Vértex es una clínica privada y no trabaja con aseguradoras.',
   },
   {
     group: 'Citas',

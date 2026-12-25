@@ -23,7 +23,6 @@ faqs:
     a: "No necesariamente. Es una forma de ejercicio terapéutico. Puede ser una fase del tratamiento o combinarse con otras técnicas, según el plan que acordemos contigo."
 related:
   - /motivos-de-consulta/dolor-lumbar/
-  - /fisioterapia/suelo-pelvico/
   - /fisioterapia/dolor-cronico/
   - /fisioterapia/
 references:
@@ -53,7 +52,8 @@ references:
     year: 2020
 updated: 2026-11-27
 review:
-  status: pendiente
+  status: aprobado
+  date: 2026-12-25
 ---
 
 ## ¿En qué se diferencia de una clase de pilates de gimnasio?
@@ -71,7 +71,7 @@ Puede ser útil cuando el ejercicio es parte del tratamiento y necesitas que alg
 - **Dolor lumbar que dura.** Es el caso en el que mejor se conoce su efecto. Tienes más información en la página sobre [dolor lumbar](/motivos-de-consulta/dolor-lumbar/).
 - **Volver a moverte con soltura.** Después de un episodio de dolor es frecuente moverse con rigidez o con miedo. El trabajo lento y preciso ayuda a recuperar confianza.
 - **Vuelta a la actividad tras una lesión.** Sirve de paso intermedio entre el tratamiento en camilla y el ejercicio por tu cuenta.
-- **Embarazo y posparto.** Con las precauciones de más abajo y, en el posparto, en coordinación con la [fisioterapia de suelo pélvico](/fisioterapia/suelo-pelvico/) si hace falta.
+- **Embarazo y posparto.** Con las precauciones de más abajo.
 - **Personas mayores.** Fortalecer los músculos es recomendable a cualquier edad, y el pilates adaptado permite hacerlo con supervisión.
 
 En personas con [dolor crónico](/fisioterapia/dolor-cronico/) el ejercicio suele ser una pieza del tratamiento, y el pilates es una forma de hacerlo.
@@ -100,8 +100,6 @@ En el posparto, cuándo empezar y con qué ejercicios depende de cómo fue el pa
 Se empieza con una valoración, no con una clase. El fisioterapeuta repasa tu historia, cómo te mueves, qué ejercicios llevas bien y qué quieres volver a hacer. También comprueba si hay algún motivo para que te vea antes un médico.
 
 Con eso se decide si el pilates terapéutico te conviene ahora, con qué ejercicios empezar y cómo avanzar. A veces es mejor tratar antes el dolor de otra forma y dejar el ejercicio para una segunda fase.
-
-El formato de las sesiones depende de tu caso y te lo explicamos cuando pides información.
 
 ## Lo que no puedes esperar del pilates terapéutico
 

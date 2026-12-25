@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Web estática de Vértex Fisioterapia (Granada)",
+  "description": "Web estática de Vértex, fisioterapia en Granada",
   "engines": {
     "node": ">=22"
   },

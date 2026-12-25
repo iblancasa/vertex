@@ -21,8 +21,6 @@ export interface OpeningHours {
 export const site = {
   /** Nombre tal como figura en el logotipo y en Google Business Profile. */
   name: 'Vértex',
-  /** Denominación comercial ampliada para títulos y textos. */
-  alternateName: 'Vértex Fisioterapia',
   descriptor: 'Fisioterapia en Granada',
   url: 'https://vertexcentro.com',
   locale: 'es-ES',

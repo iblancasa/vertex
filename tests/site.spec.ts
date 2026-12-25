@@ -89,7 +89,7 @@ test('robots.txt, sitemap y llms.txt existen', async ({ request }) => {
   for (const path of ['/robots.txt', '/sitemap-index.xml', '/sitemap-0.xml', '/llms.txt']) {
     expect((await request.get(path)).status(), path).toBe(200);
   }
-  expect(await (await request.get('/llms.txt')).text()).toContain('# Vértex Fisioterapia');
+  expect(await (await request.get('/llms.txt')).text()).toContain('# Vértex');
 });
 
 test.describe('sin JavaScript', () => {

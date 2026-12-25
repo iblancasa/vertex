@@ -2,23 +2,70 @@
 title: Aviso legal
 seoTitle: Aviso legal | Vértex
 description: "Aviso legal de vertexcentro.com: datos identificativos del titular de la clínica Vértex en Granada, condiciones de uso y propiedad intelectual."
-status: borrador
+status: definitivo
 ---
 
 <!--
-  TEXTO PROVISIONAL. Sustituye todo lo que hay debajo de la cabecera por el
-  aviso legal que facilite la empresa asesora y cambia `status` a `definitivo`.
-  Usa `##` para los apartados.
+  Texto facilitado por la empresa asesora (documento de 15-12-2026).
+  Cambios respecto al original, decididos por el propietario el 25-12-2026:
+  solo figura el correo info@vertexcentro.com y se omite "Datos registrales",
+  que no aplica a un titular persona física. El número de colegiación lo
+  facilitó el propietario el 25-12-2026; falta indicar el colegio profesional. El NICA lo añade la plantilla
+  desde src/config/site.ts. El apartado final de información sanitaria es propio.
 -->
 
-## Datos identificativos
+Ana María Rosa Terrón se reserva el derecho de modificar cualquier tipo de información que pudiera aparecer en el sitio web, sin que exista obligación de preavisar o poner en conocimiento de los usuarios dichas obligaciones, entendiéndose como suficiente con la publicación en el sitio web de Ana María Rosa Terrón.
 
-Texto pendiente. Aquí irá el aviso legal definitivo de la clínica, con los datos del titular que exige el artículo 10 de la Ley 34/2002 (LSSI-CE): nombre o denominación social, NIF, domicilio, correo electrónico, datos registrales si los hay y datos de la autorización sanitaria.
+En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y Comercio Electrónico, a continuación se exponen los datos identificativos de la empresa propietaria del dominio www.vertexcentro.com.
 
-## Objeto del sitio
+## 1. Datos identificativos
 
-Este sitio web ofrece información sobre la clínica y sus servicios. No permite contratar servicios ni realizar pagos. Las citas se solicitan por teléfono o por WhatsApp.
+- Nombre de dominio: www.vertexcentro.com
+- Denominación social: Ana María Rosa Terrón
+- NIF: 77149841K
+- Domicilio social: C/ Martínez Campos, 14, local 2, 18005 Granada
+- Teléfono: 958 18 35 52
+- Correo electrónico: info@vertexcentro.com
+- Número de colegiación: 9002
+
+## 2. Derechos de propiedad intelectual e industrial
+
+El sitio web, incluyendo a título enunciativo pero no limitativo su programación, edición, compilación y demás elementos necesarios para su funcionamiento, los diseños, logotipos, texto y/o gráficos, son propiedad del responsable o, si es el caso, dispone de licencia o autorización expresa por parte de los autores.
+
+Todos los contenidos del sitio web se encuentran debidamente protegidos por la normativa de propiedad intelectual e industrial, así como inscritos en los registros públicos correspondientes. Independientemente de la finalidad para la que fueran destinados, la reproducción total o parcial, uso, explotación, distribución y comercialización, requiere en todo caso de la autorización escrita previa por parte del responsable. Cualquier uso no autorizado previamente se considera un incumplimiento grave de los derechos de propiedad intelectual o industrial del autor. Los diseños, logotipos, texto y/o gráficos ajenos al responsable y que pudieran aparecer en el sitio web, pertenecen a sus respectivos propietarios, siendo ellos mismos responsables de cualquier posible controversia que pudiera suscitarse respecto a los mismos.
+
+El responsable reconoce a favor de sus titulares los correspondientes derechos de propiedad intelectual e industrial, no implicando su sola mención o aparición en el sitio web la existencia de derechos o responsabilidad alguna sobre los mismos, como tampoco respaldo, patrocinio o recomendación por parte del mismo.
+
+Para realizar cualquier tipo de observación respecto a posibles incumplimientos de los derechos de propiedad intelectual o industrial, así como sobre cualquiera de los contenidos del sitio web, puede hacerlo a través del correo electrónico info@vertexcentro.com o a la siguiente dirección postal: C/ Martínez Campos, 14, local 2, 18005 Granada.
+
+## 3. Navegación, acceso y seguridad
+
+El acceso, navegación y utilización de esta página web implica por tu parte la aceptación expresa y sin reservas de todos los términos del presente aviso legal, teniendo la misma validez y eficacia que cualquier contrato celebrado por escrito y firmado. En este sentido, se entenderá por Usuario a la persona que acceda, navegue, utilice o participe en los servicios y actividades, gratuitas u onerosas, desarrolladas en el Sitio Web.
+
+El acceso, navegación y utilización de este Sitio web supone la aceptación expresa y sin reservas de todas las advertencias legales, condiciones y términos de uso contenidas en el presente Política de Privacidad y Protección de datos. Ana María Rosa Terrón realiza los máximos esfuerzos para que la navegación se realice en las mejores condiciones y evitar los perjuicios de cualquier tipo que pudiesen ocasionarse durante la misma. Ana María Rosa Terrón no se responsabiliza ni garantiza que el acceso a este Sitio web sea ininterrumpido o que esté libre de error. Tampoco se responsabiliza o garantiza que el contenido o software al que pueda accederse a través de este Sitio web, esté libre de error o cause un daño. En ningún caso Ana María Rosa Terrón será responsable por las pérdidas, daños o perjuicios de cualquier tipo que surjan por el acceso y el uso de la página Web, incluyéndose, pero no limitándose, a los ocasionados a los sistemas informáticos o los provocados por la introducción de virus, ni se hace responsable de los daños que pudiesen ocasionarse a los usuarios por un uso inadecuado de este Sitio web. Los servicios ofertados en este Sitio web sólo pueden ser utilizados correctamente si se cumplen las especificaciones técnicas para las que ha sido diseñado.
+
+Queda prohibido el acceso a este Sitio Web por parte de menores de 14 años, salvo que cuenten con la autorización previa y expresa de sus padres, tutores o representantes legales, los cuales serán considerados como responsables de los actos que lleven a cabo los menores a su cargo, conforme a la normativa vigente. En todo caso, se presumirá que el acceso realizado por un menor al Sitio Web se ha realizado con autorización previa y expresa de sus padres, tutores o representantes legales.
+
+## 4. Exención de responsabilidades del responsable
+
+Se exime de cualquier tipo de responsabilidad derivada de la información publicada en su sitio web siempre que esta información haya sido manipulada o introducida por un tercero ajeno al mismo. Política de enlaces desde el sitio web, es posible que se redirija a contenidos de terceros sitios web. Dado que el responsable no puede controlar siempre los contenidos introducidos por los terceros en sus respectivos sitios web, no asume ningún tipo de responsabilidad respecto a dichos contenidos. En todo caso, procederá a la retirada inmediata de cualquier contenido que pudiera contravenir la legislación nacional o internacional, la moral o el orden público, procediendo a la retirada inmediata de la redirección a dicho sitio web, poniendo en conocimiento de las autoridades competentes el contenido en cuestión. El responsable no se hace responsable de la información y contenidos almacenados, a título enunciativo, pero no limitativo, en foros, chats, generadores de blogs, comentarios, redes sociales o cualquier otro medio que permita a terceros publicar contenidos de forma independiente en la página web del responsable. Sin embargo, y en cumplimiento de lo dispuesto en los artículos 11 y 16 de la LSSICE, se pone a disposición de todos los usuarios, autoridades y fuerzas de seguridad, colaborando de forma activa en la retirada o, en su caso, bloqueo de todos aquellos contenidos que puedan afectar o contravenir la legislación nacional o internacional, los derechos de terceros o la moral y el orden público.
+
+En caso de que el usuario considere que existe en el sitio web algún contenido que pudiera ser susceptible de esta clasificación, se ruega lo notifique de forma inmediata al administrador del sitio web. Este sitio web ha sido revisado y probado para que funcione correctamente. En principio, puede garantizarse el correcto funcionamiento los 365 días del año, 24 horas al día. Sin embargo, el responsable no descarta la posibilidad de que existan ciertos errores de programación, o que acontezcan causas de fuerza mayor, catástrofes naturales, huelgas o circunstancias semejantes que hagan imposible el acceso a la página web.
+
+## 5. Condiciones adicionales
+
+El usuario que introduce los datos, es el responsable único y final de la veracidad de la información suministrada en el servicio y en las modificaciones de los mismos que pueda realizar hasta la finalización del mismo.
+
+## 6. Actualización y modificación de la información
+
+La información que aparece en este sitio web es la vigente en la fecha de su última actualización. Ana María Rosa Terrón se reserva el derecho a actualizar, modificar o eliminar la información de este sitio web, pudiendo limitar o no permitir el acceso al mismo. No se podrá alterar, cambiar, modificar, o adaptar este sitio web. Sin embargo, Ana María Rosa Terrón se reserva la facultad de efectuar, en cualquier momento, cuantos cambios y modificaciones estime convenientes, pudiendo hacer uso de tal facultad en cualquier momento y sin previo aviso.
+
+## 7. Ley aplicable y jurisdicción
+
+Las presentes Condiciones se regirán e interpretarán de acuerdo con la legislación común española. Para cuantas cuestiones pudieran surgir sobre la interpretación, cumplimiento, rescisión o resolución de las Condiciones Generales, las Partes se someten a la jurisdicción y competencia de los Juzgados y Tribunales del domicilio social del Responsable del sitio web. No obstante, lo anterior, de conformidad con la legislación española, para cuantas cuestiones pudieran surgir en relación con estas Condiciones Generales serán competentes los juzgados y tribunales del domicilio que resulte de aplicación, de conformidad con el artículo 52 de la Ley de Enjuiciamiento Civil o norma sustitutiva aplicable en cada momento.
+
+Aviso legal revisado por Protection Report S, S.L., empresa de RGPD, quien se reserva las acciones legales que correspondan contra todo aquel que copie y utilice de forma ilegítima el contenido.
 
 ## Información sanitaria
 
-Los contenidos sobre salud tienen carácter informativo y general. No constituyen un diagnóstico ni sustituyen la valoración de un profesional sanitario. En caso de urgencia, llama al 112.
+Los contenidos sobre salud de este sitio tienen carácter informativo y general. No constituyen un diagnóstico ni sustituyen la valoración de un profesional sanitario. En caso de urgencia, llama al 112.

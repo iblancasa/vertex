@@ -23,7 +23,6 @@ faqs:
     a: "Algunas técnicas y ejercicios pueden resultar molestos, sobre todo al principio. La intensidad se adapta a lo que aguantas y puedes pedir que paremos o cambiemos en cualquier momento."
 related:
   - /fisioterapia/atm/
-  - /fisioterapia/suelo-pelvico/
   - /fisioterapia/dolor-cronico/
   - /pilates-terapeutico/
   - /motivos-de-consulta/
@@ -50,7 +49,8 @@ references:
     year: 2022
 updated: 2026-11-27
 review:
-  status: pendiente
+  status: aprobado
+  date: 2026-12-25
 ---
 
 ## ¿Qué es la fisioterapia?
@@ -70,7 +70,7 @@ La mayoría de las consultas tienen que ver con dolor o con dificultad para move
 - Dolores de cabeza relacionados con la tensión del cuello y de la mandíbula.
 - Dolor que dura meses y limita la vida diaria.
 
-La fisioterapia abarca además áreas con valoración propia, como el suelo pélvico o la articulación de la mandíbula. Si quieres leer primero sobre tu molestia, empieza por el [dolor cervical](/motivos-de-consulta/dolor-cervical/) o el [dolor lumbar](/motivos-de-consulta/dolor-lumbar/).
+La fisioterapia abarca además áreas con valoración propia, como la articulación de la mandíbula. Si quieres leer primero sobre tu molestia, empieza por el [dolor cervical](/motivos-de-consulta/dolor-cervical/) o el [dolor lumbar](/motivos-de-consulta/dolor-lumbar/).
 
 ## ¿Cómo es la primera visita?
 

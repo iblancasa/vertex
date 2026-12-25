@@ -58,7 +58,8 @@ references:
     year: 2015
 updated: 2026-11-27
 review:
-  status: pendiente
+  status: aprobado
+  date: 2026-12-25
 ---
 
 ## ¿Qué es una lumbalgia inespecífica?

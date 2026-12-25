@@ -54,7 +54,8 @@ references:
     year: 2023
 updated: 2026-11-27
 review:
-  status: pendiente
+  status: aprobado
+  date: 2026-12-25
 ---
 
 ## ¿Qué técnicas incluye la terapia manual?

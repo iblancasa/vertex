@@ -54,7 +54,8 @@ references:
     year: 2026
 updated: 2026-11-27
 review:
-  status: pendiente
+  status: aprobado
+  date: 2026-12-25
 ---
 
 ## Qué es la ATM y qué son los trastornos temporomandibulares

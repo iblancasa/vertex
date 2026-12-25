@@ -6,6 +6,7 @@
 import { getCollection, render } from 'astro:content';
 import PageLayout from '@/layouts/PageLayout.astro';
 import { siteEnv, showEditorialNotices } from '@/config/env';
+import { site } from '@/config/site';
 
 export async function getStaticPaths() {
   const pages = await getCollection('legal');
@@ -39,6 +40,14 @@ if (draft && siteEnv === 'production') {
       }
       <div class="prose measure legal-text">
         <Content />
+        {
+          entry.id === 'aviso-legal' && site.nica && (
+            <p>
+              Centro sanitario autorizado por la Junta de Andalucía. Número de registro de centros sanitarios (NICA):{' '}
+              {site.nica}.
+            </p>
+          )
+        }
       </div>
     </div>
   </section>
