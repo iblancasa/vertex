@@ -9,8 +9,8 @@ status: definitivo
   Texto facilitado por la empresa asesora (documento de 15-12-2026).
   Cambios respecto al original, decididos por el propietario el 25-12-2026:
   solo figura el correo info@vertexcentro.com y se omite "Datos registrales",
-  que no aplica a un titular persona física. El número de colegiación lo
-  facilitó el propietario el 25-12-2026; falta indicar el colegio profesional. El NICA lo añade la plantilla
+  que no aplica a un titular persona física. El colegio y el número de colegiación
+  los facilitó el propietario el 25-12-2026. El NICA lo añade la plantilla
   desde src/config/site.ts. El apartado final de información sanitaria es propio.
 -->
 
@@ -26,6 +26,7 @@ En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios
 - Domicilio social: C/ Martínez Campos, 14, local 2, 18005 Granada
 - Teléfono: 958 18 35 52
 - Correo electrónico: info@vertexcentro.com
+- Colegio profesional: Ilustre Colegio Profesional de Fisioterapeutas de Andalucía
 - Número de colegiación: 9002
 
 ## 2. Derechos de propiedad intelectual e industrial
